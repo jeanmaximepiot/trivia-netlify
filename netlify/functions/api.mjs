@@ -17,7 +17,7 @@ const tot=p=>Object.values(p.g||{}).reduce((a,x)=>a+x.g,0),wed=p=>[...new Set(Ob
 export const config={path:'/api'};
 export default async req=>{
  const st=getStore({name:'game',consistency:'strong'}),get=k=>st.get(k,{type:'json'});
- QS=(await get('qbank'))||D.questions;let S=(await get('state'))||{phase:'lobby',qi:-1,end:0,gid:'0',rank:[],res:{},teams:T0(),done:[],roller:null,die:null,goAt:0};
+ QS=(await get('qbank'))||D.questions;let S={phase:'lobby',qi:-1,end:0,gid:'0',rank:[],res:{},teams:T0(),done:[],roller:null,die:null,goAt:0,...(await get('state'))};
  const save=()=>st.setJSON('state',S);
  const view=(host,id,x={})=>{const q=QS[S.qi],r=S.rank,i=r.findIndex(p=>p.id===id),p=r[i],res=(S.res||{})[id]||{gain:0,frac:0};
   return{phase:S.phase,qi:S.qi,gid:S.gid,total:QS.length,left:Math.max(0,(S.phase==='rolled'?S.goAt:S.end)-Date.now()),cats:CATS,q:q&&(S.phase==='q'||S.phase==='reveal')?pub(q):null,sol:S.phase==='reveal'?sol(q):null,
